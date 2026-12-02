@@ -28,7 +28,7 @@ jobs:
       # Route 53 readings stay as copied on 2 December 2026.
       AWS_ROLE_ARN: ${{ secrets.AWS_ROLE_ARN }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Probe every chain
         if: github.event_name != 'push'
@@ -38,7 +38,7 @@ jobs:
         id: aws
         if: github.event_name != 'push' && env.AWS_ROLE_ARN != ''
         continue-on-error: true
-        uses: aws-actions/configure-aws-credentials@v4
+        uses: aws-actions/configure-aws-credentials@v6
         with:
           role-to-assume: ${{ env.AWS_ROLE_ARN }}
           aws-region: us-east-1
@@ -66,7 +66,7 @@ jobs:
       - name: Build the page
         run: python3 probe.py build _site
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
@@ -82,4 +82,4 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
