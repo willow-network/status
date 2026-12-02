@@ -1,0 +1,85 @@
+name: Probe
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore: ['data/**']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: probe
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    permissions:
+      contents: write
+      id-token: write
+    env:
+      # Optional: an IAM role that may call cloudwatch:GetMetricStatistics, trusted for
+      # this repository's main branch through GitHub's OIDC provider. Without it the
+      # Route 53 readings stay as copied on 2 December 2026.
+      AWS_ROLE_ARN: ${{ secrets.AWS_ROLE_ARN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Probe every chain
+        if: github.event_name != 'push'
+        run: python3 probe.py probe
+
+      - name: AWS credentials for the Route 53 health check
+        id: aws
+        if: github.event_name != 'push' && env.AWS_ROLE_ARN != ''
+        continue-on-error: true
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ env.AWS_ROLE_ARN }}
+          aws-region: us-east-1
+
+      - name: Route 53 health check readings
+        if: github.event_name != 'push' && steps.aws.outcome == 'success'
+        continue-on-error: true
+        run: python3 probe.py route53
+
+      - name: Save data
+        if: github.event_name != 'push'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data
+          if ! git diff --cached --quiet; then
+            git commit -q -m "Probe $(date -u +%Y-%m-%dT%H:%MZ)"
+            for i in 1 2 3 4 5; do
+              git push -q && break
+              sleep 3
+              git pull -q --rebase
+            done
+          fi
+
+      - name: Build the page
+        run: python3 probe.py build _site
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: probe
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

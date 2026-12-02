@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Willow RPC Status</title>
+    <meta name="description" content="Live status and uptime history of Willow RPC on every chain it serves." />
+    <meta name="theme-color" content="#1b513d" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="icon" type="image/png" href="favicon-48.png" sizes="48x48" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180" />
+    <link rel="canonical" href="https://status.willow.tech/" />
+    <link rel="preload" href="fonts/schibsted-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="container top-inner">
+        <a class="brand" href="https://willow.tech" aria-label="Willow home">
+          <svg width="24" height="24" viewBox="0 0 100 100" fill="#2f7a5c" fill-rule="evenodd" aria-hidden="true"><path d="M 0 38.27 C 0 28.12 4.032 18.386 11.209 11.209 C 18.386 4.032 28.12 0 38.27 0 L 100 0 L 100 61.73 C 100 71.88 95.968 81.614 88.791 88.791 C 81.614 95.968 71.88 100 61.73 100 L 0 100 Z M 32.75 32.75 L 67.25 32.75 L 67.25 67.25 L 32.75 67.25 Z"/></svg>
+          <svg class="wordmark" width="43.7" height="12" viewBox="0 0 181.948 50" fill="#000000" aria-hidden="true"><path d="M 11.361 49.093 L 0 16.458 L 5.616 16.458 L 13.715 41.382 L 13.844 41.382 L 21.944 16.458 L 26.76 16.458 L 35.054 41.382 L 35.183 41.382 L 43.283 16.458 L 48.704 16.458 L 37.473 49.093 L 32.441 49.093 L 24.428 24.168 L 24.298 24.168 L 16.328 49.093 Z M 54.457 49.093 L 54.457 16.458 L 59.533 16.458 L 59.533 49.093 Z M 53.14 3.866 C 53.14 2.775 53.507 1.857 54.241 1.123 C 54.987 0.378 55.905 0 56.984 0 C 58.075 0 58.993 0.378 59.727 1.123 C 60.473 1.857 60.851 2.775 60.851 3.866 C 60.851 4.946 60.473 5.864 59.727 6.609 C 58.993 7.343 58.075 7.711 56.984 7.711 C 55.905 7.711 54.987 7.343 54.241 6.609 C 53.507 5.864 53.14 4.946 53.14 3.866 Z M 68.949 49.093 L 68.949 0 L 74.025 0 L 74.025 49.093 Z M 83.441 49.093 L 83.441 0 L 88.516 0 L 88.516 49.093 Z M 130.027 32.764 C 130.027 34.957 129.665 37.073 128.947 39.114 C 128.24 41.161 127.165 43.013 125.729 44.665 C 124.287 46.307 122.522 47.613 120.438 48.574 C 118.348 49.519 115.934 50 113.202 50 C 110.232 50 107.684 49.519 105.556 48.574 C 103.424 47.613 101.679 46.307 100.33 44.665 C 98.99 43.013 97.986 41.161 97.327 39.114 C 96.679 37.073 96.356 34.957 96.356 32.764 C 96.356 30.594 96.712 28.483 97.435 26.436 C 98.154 24.395 99.228 22.549 100.654 20.907 C 102.09 19.255 103.855 17.948 105.945 16.998 C 108.029 16.037 110.448 15.551 113.202 15.551 C 116.15 15.551 118.693 16.037 120.826 16.998 C 122.954 17.948 124.698 19.255 126.053 20.907 C 127.403 22.549 128.407 24.395 129.055 26.436 C 129.703 28.483 130.027 30.594 130.027 32.764 Z M 101.841 32.764 C 101.841 35.216 102.295 37.397 103.202 39.309 C 104.12 41.226 105.432 42.732 107.133 43.823 C 108.828 44.903 110.853 45.443 113.202 45.443 C 115.546 45.443 117.57 44.903 119.271 43.823 C 120.967 42.732 122.273 41.226 123.18 39.309 C 124.098 37.397 124.563 35.216 124.563 32.764 C 124.563 30.291 124.098 28.11 123.18 26.22 C 122.273 24.32 120.967 22.829 119.271 21.749 C 117.57 20.659 115.546 20.108 113.202 20.108 C 110.853 20.108 108.828 20.659 107.133 21.749 C 105.432 22.829 104.12 24.32 103.202 26.22 C 102.295 28.11 101.841 30.291 101.841 32.764 Z M 144.604 49.093 L 133.244 16.458 L 138.859 16.458 L 146.959 41.382 L 147.088 41.382 L 155.188 16.458 L 160.004 16.458 L 168.298 41.382 L 168.427 41.382 L 176.527 16.458 L 181.948 16.458 L 170.717 49.093 L 165.684 49.093 L 157.671 24.168 L 157.542 24.168 L 149.572 49.093 Z"/></svg>
+          <span class="brand-tag">Status</span>
+        </a>
+        <nav class="top-links" aria-label="Links">
+          <a href="https://docs.willow.tech">Docs</a>
+          <a href="https://willow.tech">willow.tech</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero container">
+        <h1>Willow RPC</h1>
+        <div id="banner" class="banner banner--loading" role="status" aria-live="polite">
+          <span class="banner-text">Loading the latest probe…</span>
+        </div>
+      </section>
+
+      <section class="section container" id="chains" aria-labelledby="chains-title">
+        <h2 id="chains-title">Chains</h2>
+        <p class="lead">
+          Every five minutes, a probe on GitHub Actions requests the newest block from each
+          chain's keyless endpoint, <code>https://api.willow.tech/v1/rpc/{chainId}/public</code>.
+          A chain is up when its endpoint returns that block within 10 seconds and the block is no
+          older than 15 of the chain's block times (at least 30 seconds, at most 3 minutes). A
+          failed request is retried after 10 seconds and counts as down only if the retry fails
+          too. If a chain itself stops making blocks, it shows as down here as well. These probes
+          started on <span id="probe-start">2 December 2026</span>.
+        </p>
+        <div id="chain-groups"></div>
+        <ul class="legend" aria-label="Legend">
+          <li><span class="swatch swatch--up"></span>No downtime</li>
+          <li><span class="swatch swatch--down"></span>Some downtime</li>
+          <li><span class="swatch swatch--none"></span>No data</li>
+        </ul>
+      </section>
+
+      <section class="section container" id="history" aria-labelledby="history-title">
+        <h2 id="history-title">History since October</h2>
+        <p class="lead">
+          For the time before the probes, there's a health check that AWS Route 53 has run on
+          <a href="https://api.willow.tech/v1/rpc/health"><code>https://api.willow.tech/v1/rpc/health</code></a>
+          from eight regions every 30 seconds since 2 October 2026. That endpoint returns an error
+          when any chain it covers falls behind (its newest block is over 3 minutes old) or fails
+          verification, so a failure can mean one chain was behind while the rest served normally.
+          It covers the chains that endpoint lists, which today include all six eth_call chains.
+          Uptime here is the share of Route 53's readings that were healthy.<span id="health-range"></span>
+        </p>
+        <div id="health"></div>
+      </section>
+
+      <section class="section container" id="incidents" aria-labelledby="incidents-title">
+        <h2 id="incidents-title">Incidents</h2>
+        <p class="lead">Every period when a probe or the health check failed, newest first. Times are UTC.</p>
+        <div id="incident-list"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <span class="footer-brand">
+          <svg width="20" height="20" viewBox="0 0 100 100" fill="#ffffff" fill-rule="evenodd" aria-hidden="true"><path d="M 0 38.27 C 0 28.12 4.032 18.386 11.209 11.209 C 18.386 4.032 28.12 0 38.27 0 L 100 0 L 100 61.73 C 100 71.88 95.968 81.614 88.791 88.791 C 81.614 95.968 71.88 100 61.73 100 L 0 100 Z M 32.75 32.75 L 67.25 32.75 L 67.25 67.25 L 32.75 67.25 Z"/></svg>
+          <svg width="36.4" height="10" viewBox="0 0 181.948 50" fill="#ffffff" aria-hidden="true"><path d="M 11.361 49.093 L 0 16.458 L 5.616 16.458 L 13.715 41.382 L 13.844 41.382 L 21.944 16.458 L 26.76 16.458 L 35.054 41.382 L 35.183 41.382 L 43.283 16.458 L 48.704 16.458 L 37.473 49.093 L 32.441 49.093 L 24.428 24.168 L 24.298 24.168 L 16.328 49.093 Z M 54.457 49.093 L 54.457 16.458 L 59.533 16.458 L 59.533 49.093 Z M 53.14 3.866 C 53.14 2.775 53.507 1.857 54.241 1.123 C 54.987 0.378 55.905 0 56.984 0 C 58.075 0 58.993 0.378 59.727 1.123 C 60.473 1.857 60.851 2.775 60.851 3.866 C 60.851 4.946 60.473 5.864 59.727 6.609 C 58.993 7.343 58.075 7.711 56.984 7.711 C 55.905 7.711 54.987 7.343 54.241 6.609 C 53.507 5.864 53.14 4.946 53.14 3.866 Z M 68.949 49.093 L 68.949 0 L 74.025 0 L 74.025 49.093 Z M 83.441 49.093 L 83.441 0 L 88.516 0 L 88.516 49.093 Z M 130.027 32.764 C 130.027 34.957 129.665 37.073 128.947 39.114 C 128.24 41.161 127.165 43.013 125.729 44.665 C 124.287 46.307 122.522 47.613 120.438 48.574 C 118.348 49.519 115.934 50 113.202 50 C 110.232 50 107.684 49.519 105.556 48.574 C 103.424 47.613 101.679 46.307 100.33 44.665 C 98.99 43.013 97.986 41.161 97.327 39.114 C 96.679 37.073 96.356 34.957 96.356 32.764 C 96.356 30.594 96.712 28.483 97.435 26.436 C 98.154 24.395 99.228 22.549 100.654 20.907 C 102.09 19.255 103.855 17.948 105.945 16.998 C 108.029 16.037 110.448 15.551 113.202 15.551 C 116.15 15.551 118.693 16.037 120.826 16.998 C 122.954 17.948 124.698 19.255 126.053 20.907 C 127.403 22.549 128.407 24.395 129.055 26.436 C 129.703 28.483 130.027 30.594 130.027 32.764 Z M 101.841 32.764 C 101.841 35.216 102.295 37.397 103.202 39.309 C 104.12 41.226 105.432 42.732 107.133 43.823 C 108.828 44.903 110.853 45.443 113.202 45.443 C 115.546 45.443 117.57 44.903 119.271 43.823 C 120.967 42.732 122.273 41.226 123.18 39.309 C 124.098 37.397 124.563 35.216 124.563 32.764 C 124.563 30.291 124.098 28.11 123.18 26.22 C 122.273 24.32 120.967 22.829 119.271 21.749 C 117.57 20.659 115.546 20.108 113.202 20.108 C 110.853 20.108 108.828 20.659 107.133 21.749 C 105.432 22.829 104.12 24.32 103.202 26.22 C 102.295 28.11 101.841 30.291 101.841 32.764 Z M 144.604 49.093 L 133.244 16.458 L 138.859 16.458 L 146.959 41.382 L 147.088 41.382 L 155.188 16.458 L 160.004 16.458 L 168.298 41.382 L 168.427 41.382 L 176.527 16.458 L 181.948 16.458 L 170.717 49.093 L 165.684 49.093 L 157.671 24.168 L 157.542 24.168 L 149.572 49.093 Z"/></svg>
+        </span>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="https://willow.tech">willow.tech</a>
+          <a href="https://docs.willow.tech">Docs</a>
+          <a href="https://docs.willow.tech/reference/health/">Health endpoints</a>
+          <a href="https://github.com/willow-network/status">Raw data</a>
+        </nav>
+      </div>
+    </footer>
+
+    <div id="tip" class="tip" role="tooltip" hidden></div>
+    <noscript><p class="container noscript">This page needs JavaScript. The raw probe data is at github.com/willow-network/status.</p></noscript>
+  </body>
+</html>

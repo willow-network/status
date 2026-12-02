@@ -1,0 +1,44 @@
+{
+  "groups": [
+    { "id": "ethcall", "label": "Chains with eth_call" },
+    { "id": "mainnet", "label": "Other mainnets" },
+    { "id": "testnet", "label": "Testnets" }
+  ],
+  "chains": [
+    { "id": "1", "name": "Ethereum", "group": "ethcall", "blockSeconds": 12 },
+    { "id": "42161", "name": "Arbitrum One", "group": "ethcall", "blockSeconds": 0.25 },
+    { "id": "10", "name": "OP Mainnet", "group": "ethcall", "blockSeconds": 2 },
+    { "id": "130", "name": "Unichain", "group": "ethcall", "blockSeconds": 1 },
+    { "id": "4663", "name": "Robinhood Chain", "group": "ethcall", "blockSeconds": 0.1 },
+    { "id": "57073", "name": "Ink", "group": "ethcall", "blockSeconds": 1 },
+
+    { "id": "8453", "name": "Base", "group": "mainnet", "blockSeconds": 0.2 },
+    { "id": "56", "name": "BNB Smart Chain", "group": "mainnet", "blockSeconds": 0.45 },
+    { "id": "480", "name": "World Chain", "group": "mainnet", "blockSeconds": 2 },
+    { "id": "1868", "name": "Soneium", "group": "mainnet", "blockSeconds": 2 },
+    { "id": "7777777", "name": "Zora", "group": "mainnet", "blockSeconds": 2 },
+    { "id": "137", "name": "Polygon", "group": "mainnet", "blockSeconds": 1.5 },
+    { "id": "143", "name": "Monad", "group": "mainnet", "blockSeconds": 0.31 },
+    { "id": "999", "name": "HyperEVM", "group": "mainnet", "blockSeconds": 1 },
+    { "id": "42220", "name": "Celo", "group": "mainnet", "blockSeconds": 1 },
+    { "id": "59144", "name": "Linea", "group": "mainnet", "blockSeconds": 8.6 },
+    { "id": "5000", "name": "Mantle", "group": "mainnet", "blockSeconds": 2 },
+    { "id": "9745", "name": "Plasma", "group": "mainnet", "blockSeconds": 1 },
+    { "id": "80094", "name": "Berachain", "group": "mainnet", "blockSeconds": 2 },
+    { "id": "204", "name": "opBNB", "group": "mainnet", "blockSeconds": 0.25 },
+    { "id": "747474", "name": "Katana", "group": "mainnet", "blockSeconds": 1 },
+    { "id": "196", "name": "X Layer", "group": "mainnet", "blockSeconds": 1 },
+    { "id": "5042", "name": "Arc", "group": "mainnet", "blockSeconds": 0.5 },
+    { "id": "33139", "name": "ApeChain", "group": "mainnet", "blockSeconds": 0.55 },
+    { "id": "stellar", "name": "Stellar", "group": "mainnet", "blockSeconds": 6, "kind": "stellar" },
+
+    { "id": "11155111", "name": "Ethereum Sepolia", "group": "testnet", "blockSeconds": 12 },
+    { "id": "84532", "name": "Base Sepolia", "group": "testnet", "blockSeconds": 0.2 },
+    { "id": "421614", "name": "Arbitrum Sepolia", "group": "testnet", "blockSeconds": 0.27 },
+    { "id": "11155420", "name": "OP Sepolia", "group": "testnet", "blockSeconds": 2 },
+    { "id": "1301", "name": "Unichain Sepolia", "group": "testnet", "blockSeconds": 1 },
+    { "id": "763373", "name": "Ink Sepolia", "group": "testnet", "blockSeconds": 1 },
+    { "id": "46630", "name": "Robinhood Chain Testnet", "group": "testnet", "blockSeconds": 0.18 },
+    { "id": "10143", "name": "Monad Testnet", "group": "testnet", "blockSeconds": 0.33 }
+  ]
+}
