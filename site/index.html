@@ -65,7 +65,9 @@
           when any chain it covers falls behind (its newest block is over 3 minutes old) or fails
           verification, so a failure can mean one chain was behind while the rest served normally.
           It covers the chains listed in its response, which today include all six eth_call chains.
-          Uptime here is the share of Route 53's readings that were healthy.<span id="health-range"></span>
+          Each Route 53 checker marks the endpoint unhealthy after three failed requests in a row
+          and healthy again after three good ones. Uptime here is the share of Route 53's
+          readings that were healthy.<span id="health-range"></span>
         </p>
         <div id="health"></div>
       </section>
