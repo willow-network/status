@@ -377,6 +377,52 @@ function renderIncidents(s) {
   }
 }
 
+// ------------------------------------------------------------------ theme
+
+// The <head> script sets data-theme before first paint. The header button flips it and
+// remembers the choice; until someone picks, the page follows the system setting.
+const THEME_KEY = 'willow-theme';
+
+function storedTheme() {
+  try {
+    const t = localStorage.getItem(THEME_KEY);
+    return t === 'light' || t === 'dark' ? t : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function setTheme(t) {
+  document.documentElement.setAttribute('data-theme', t);
+  const btn = $('theme-toggle');
+  if (!btn) return;
+  const label = `Switch to ${t === 'dark' ? 'light' : 'dark'} mode`;
+  btn.setAttribute('aria-label', label);
+  btn.title = label;
+}
+
+function initTheme() {
+  const btn = $('theme-toggle');
+  setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+  if (btn) {
+    btn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      setTheme(next);
+      try {
+        localStorage.setItem(THEME_KEY, next);
+      } catch (e) {
+        /* storage blocked: the choice lasts this visit */
+      }
+    });
+  }
+  const mq = window.matchMedia && matchMedia('(prefers-color-scheme: dark)');
+  if (mq && mq.addEventListener) {
+    mq.addEventListener('change', (e) => {
+      if (!storedTheme()) setTheme(e.matches ? 'dark' : 'light');
+    });
+  }
+}
+
 // ------------------------------------------------------------------ load
 
 async function load() {
@@ -398,6 +444,7 @@ async function load() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  initTheme();
   load();
   setInterval(load, 60 * 1000);
 });

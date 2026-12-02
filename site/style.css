@@ -1,6 +1,7 @@
 /* Willow RPC status. Tokens follow willow.tech (willow-website src/styles.css):
    white pages with thin rules, deep green for full-bleed moments, gold only for
-   the verified state. Light only, like willow.tech. */
+   the verified state. Light and dark, with the dashboard's dark palette and its
+   header toggle; the <head> script sets data-theme before first paint. */
 
 @font-face {
   font-family: 'Schibsted Grotesk';
@@ -37,7 +38,8 @@
   --text: #0f1814;
   --text-body: #3a4741;
   --text-muted: #5b6961;
-  --text-subtle: #7d8c84;
+  /* Small labels: 4.8:1 on white (AA). */
+  --text-subtle: #66756d;
   --text-on-deep: #ffffff;
   --text-on-deep-muted: #d3e4dc;
   --border: #e1e8e3;
@@ -45,6 +47,13 @@
   --border-strong: #c3cec7;
   --brand-green: #2f7a5c;
   --brand-deep: #1b513d;
+  /* Links, the brand tag, group titles. */
+  --accent: #2f7a5c;
+  --accent-hover: #1b513d;
+  --accent-soft: rgba(47, 122, 92, 0.28);
+  --header-bg: #ffffff;
+  --tip-bg: #0f1814;
+  --tip-text: #ffffff;
   --brand-gold: #b7791f;
   --brand-gold-on-deep: #d0a94f;
   --error: #b42318;
@@ -54,6 +63,7 @@
   --up: #2f7a5c;
   --down: #b42318;
   --none: #e1e8e3;
+  color-scheme: light;
 
   --font-sans: 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-display: 'Newsreader Variable', 'Newsreader', Georgia, 'Times New Roman', serif;
@@ -61,6 +71,31 @@
   --max-w: 1120px;
   --gutter: clamp(16px, 4vw, 40px);
   --radius: 12px;
+}
+
+/* Dark: the dashboard's deep surface (#0f1814), its bright green for marks and
+   links, the error red's dark step. Deep green bands (the up banner, the footer)
+   stay the brand's #1b513d. */
+:root[data-theme='dark'] {
+  --bg: #0f1814;
+  --surface-soft: #16231d;
+  --text: #f4f6f1;
+  --text-body: #c9d2cc;
+  --text-muted: #a7b3ac;
+  --text-subtle: #8a9991;
+  --border: #22312a;
+  --border-mid: #2b3c34;
+  --border-strong: #364a40;
+  --accent: #4ea882;
+  --accent-hover: #6fc29e;
+  --accent-soft: rgba(78, 168, 130, 0.28);
+  --header-bg: #0f1814;
+  --tip-bg: #e4e9e5;
+  --tip-text: #0f1814;
+  --up: #4ea882;
+  --down: #f97066;
+  --none: #2b3c34;
+  color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -82,8 +117,8 @@ body {
   overflow-x: hidden;
 }
 
-a { color: var(--brand-green); text-decoration: none; }
-a:hover { color: var(--brand-deep); text-decoration: underline; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent-hover); text-decoration: underline; }
 
 code {
   font-family: var(--font-mono);
@@ -106,7 +141,7 @@ code {
 
 .top {
   border-bottom: 1px solid var(--border);
-  background: #ffffff;
+  background: var(--header-bg);
 }
 .top-inner {
   display: flex;
@@ -122,6 +157,7 @@ code {
   color: var(--text);
 }
 .brand:hover { text-decoration: none; }
+.brand .mark { color: var(--accent); }
 .brand-tag {
   margin-left: 10px;
   padding-left: 12px;
@@ -130,11 +166,37 @@ code {
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--brand-green);
+  color: var(--accent);
 }
-.top-links { display: flex; gap: 24px; font-size: 14px; }
+.top-links { display: flex; align-items: center; gap: 24px; font-size: 14px; }
 .top-links a { color: var(--text-muted); }
 .top-links a:hover { color: var(--text); text-decoration: none; }
+
+/* The dashboard's theme toggle: a round hairline button, a moon in light, a sun in dark. */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  flex-shrink: 0;
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border-mid);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.theme-toggle:hover { color: var(--text); border-color: var(--border-strong); }
+.theme-toggle:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.theme-toggle .icon-sun { display: none; }
+[data-theme='dark'] .theme-toggle .icon-sun { display: block; }
+[data-theme='dark'] .theme-toggle .icon-moon { display: none; }
 
 /* Hero and banner */
 
@@ -197,7 +259,7 @@ h2 {
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--brand-green);
+  color: var(--accent);
   margin: 0 0 4px;
 }
 .rows { list-style: none; margin: 0; padding: 0; }
@@ -320,14 +382,14 @@ h2 {
   margin-top: 16px;
   font: inherit;
   font-size: 14px;
-  color: var(--brand-green);
+  color: var(--accent);
   background: none;
   border: 1px solid var(--border-strong);
   border-radius: 10px;
   padding: 8px 14px;
   cursor: pointer;
 }
-.more:hover { border-color: var(--brand-green); }
+.more:hover { border-color: var(--accent); }
 
 /* Tooltip */
 
@@ -336,8 +398,8 @@ h2 {
   z-index: 10;
   pointer-events: none;
   max-width: 260px;
-  background: var(--text);
-  color: #ffffff;
+  background: var(--tip-bg);
+  color: var(--tip-text);
   font-size: 12px;
   line-height: 1.4;
   border-radius: 8px;
