@@ -162,7 +162,7 @@ function axis(days) {
 
 // ------------------------------------------------------------------ chains
 
-function stateCell(last, latestRun, limit) {
+function stateCell(last, latestRun, limit, unit) {
   const cell = el('div', 'state');
   if (!last || last[4] !== latestRun) {
     cell.appendChild(el('span', 'state-word', 'No data'));
@@ -172,11 +172,11 @@ function stateCell(last, latestRun, limit) {
   cell.classList.add(ok ? 'state--up' : 'state--down');
   cell.appendChild(el('span', 'state-word', ok ? 'Up' : 'Down'));
   let detail;
-  if (ok) detail = `block ${age(blockAge)} old`;
-  else if (note && note.startsWith('behind')) detail = `block ${age(blockAge)} old, limit ${age(limit)}`;
-  else detail = note || '';
+  if (ok) detail = `${unit} ${age(blockAge)} old`;
+  else if (note && note.startsWith('behind')) detail = `${unit} ${age(blockAge)} old, limit ${age(limit)}`;
+  else detail = (note || '').replace(/ \(first try: .*\)$/, '');
   cell.appendChild(el('span', 'state-detail', detail));
-  cell.title = ok ? `Newest block ${age(blockAge)} old (limit ${age(limit)})` : detail;
+  cell.title = ok ? `Newest ${unit} ${age(blockAge)} old (limit ${age(limit)})` : detail;
   return cell;
 }
 
@@ -210,7 +210,7 @@ function renderChains(s) {
       const name = el('div', 'name', c.name);
       name.appendChild(el('span', 'cid', c.id));
       li.appendChild(name);
-      li.appendChild(stateCell(c.last, s.probes.last, c.limit));
+      li.appendChild(stateCell(c.last, s.probes.last, c.limit, c.id === 'stellar' ? 'ledger' : 'block'));
       li.appendChild(bars(s.days, c.days, 'probes', 'Up'));
       const p = el('div', 'pct', pct(c.up, c.total) ?? 'No data');
       if (c.total) p.title = `Up in ${count(c.up)} of ${count(c.total)} probes`;
@@ -280,7 +280,7 @@ function renderHealth(s, now) {
   const ended = now - h.last > 2 * 3600;
   if (ended) {
     const end = utc(h.last);
-    $('health-range').textContent = ` The readings here run to ${dayLong(end)}, ${hm(end)} UTC.`;
+    $('health-range').textContent = ` This page has its readings up to ${dayLong(end)}, ${hm(end)} UTC.`;
     state.appendChild(el('span', 'state-detail', `Readings to ${dayShort(end).replace(/ \d{4}$/, '')}, ${hm(end)} UTC`));
   } else if (now - h.last > 30 * 60) {
     state.appendChild(el('span', 'state-word', 'No data'));
@@ -352,7 +352,7 @@ function renderIncidents(s) {
     let dur = '';
     if (it.kind === 'health') {
       what = ongoing ? 'Health check failing' : 'Health check failed';
-      dur = `about ${duration(it.failSeconds)} failing`;
+      dur = `failing for about ${duration(it.failSeconds)}`;
     } else if (it.kind === 'probe') {
       what = `${names(it.chains)} ${ongoing ? (it.chains.length > 1 ? 'are' : 'is') : it.chains.length > 1 ? 'were' : 'was'} down`;
       dur = ongoing ? 'ongoing' : duration(it.end - it.start);

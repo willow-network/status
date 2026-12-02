@@ -59,12 +59,12 @@
       <section class="section container" id="history" aria-labelledby="history-title">
         <h2 id="history-title">History since October</h2>
         <p class="lead">
-          For the time before the probes, there's a health check that AWS Route 53 has run on
+          The history before the probes comes from a health check that AWS Route 53 has run on
           <a href="https://api.willow.tech/v1/rpc/health"><code>https://api.willow.tech/v1/rpc/health</code></a>
           from eight regions every 30 seconds since 2 October 2026. That endpoint returns an error
           when any chain it covers falls behind (its newest block is over 3 minutes old) or fails
           verification, so a failure can mean one chain was behind while the rest served normally.
-          It covers the chains that endpoint lists, which today include all six eth_call chains.
+          It covers the chains listed in its response, which today include all six eth_call chains.
           Uptime here is the share of Route 53's readings that were healthy.<span id="health-range"></span>
         </p>
         <div id="health"></div>
